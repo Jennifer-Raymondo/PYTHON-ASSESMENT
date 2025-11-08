@@ -1,5 +1,5 @@
 import datetime
-import random
+# import random
 
 # 1) PocketCompass
 class PocketCompass:
@@ -71,40 +71,6 @@ class TeaBlend:
     def adjust_weight(self, delta_g):
         self.weight_g += float(delta_g)
         return round(self.weight_g, 3)
-
-
-# 3) SeedPacket
-class SeedPacket:
-    """
-    Simple gardening seed packet
-    Attributes (7):
-      - pid, species, germ_rate_pct, seed_count, pack_date, shelf_life_days, preferred_depth_mm
-    Methods:
-      - sow(count), expected_germinants(count), is_still_good(check_date)
-    """
-    def __init__(self, pid, species, germ_rate_pct, seed_count, pack_date, shelf_life_days, preferred_depth_mm):
-        self.pid = pid
-        self.species = species
-        self.germ_rate_pct = float(germ_rate_pct)  # 0-100
-        self.seed_count = int(seed_count)
-        self.pack_date = pack_date  # date object
-        self.shelf_life_days = int(shelf_life_days)
-        self.preferred_depth_mm = float(preferred_depth_mm)
-
-    def sow(self, count=1):
-        count = min(count, self.seed_count)
-        self.seed_count -= count
-        expected = round(count * (self.germ_rate_pct / 100.0))
-        return {"sown": count, "expected_germinants": expected, "remaining_seeds": self.seed_count}
-
-    def expected_germinants(self, count=1):
-        return round(min(count, self.seed_count) * (self.germ_rate_pct / 100.0), 2)
-
-    def is_still_good(self, check_date=None):
-        if check_date is None:
-            check_date = datetime.date.today()
-        days_elapsed = (check_date - self.pack_date).days
-        return {"days_elapsed": days_elapsed, "within_shelf_life": days_elapsed <= self.shelf_life_days}
 
 
 # 4) StickyNotePad (base class)
